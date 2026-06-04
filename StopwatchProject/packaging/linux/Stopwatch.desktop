@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Stopwatch
+GenericName=Stopwatch
+Comment=Cross-Platform Stopwatch built with Qt 6, C++ and QML
+Exec=Stopwatch %F
+Icon=Stopwatch
+Terminal=false
+StartupNotify=true
+StartupWMClass=Stopwatch
+Categories=Utility;Clock;Office;
+MimeType=application/x-stopwatch;
+Keywords=stopwatch;timer;clock;qt;time;

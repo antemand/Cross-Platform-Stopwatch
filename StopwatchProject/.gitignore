@@ -1,0 +1,77 @@
+# Build directories
+build/
+build-*/
+out/
+cmake-build-*/
+
+# Deploy / install artifacts
+# (These are reproducible from `cmake --build . --target deploy` so
+# they should never be committed.)
+install/
+*.AppImage
+deploy/
+dist/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+Testing/
+Makefile
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps
+
+# Qt
+*.user
+*.user.*
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+*.qmlc
+*.jsc
+.deployqt/
+
+# Visual Studio
+.vs/
+*.sln
+*.vcxproj*
+*.filters
+*.ncb
+*.opensdf
+*.sdf
+*.suo
+*.user
+
+# Linux / Mac
+*.o
+*.a
+*.so
+*.dylib
+*.app
+*.dSYM/
+.DS_Store
+
+# Android
+android-build/
+*.apk
+*.aab
+*.ap_
+*.dex
+local.properties
+gradle/
+.gradle/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Generated QML type registrations
+*_qmltyperegistrations.cpp
+*_qmltypes
