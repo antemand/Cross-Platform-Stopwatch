@@ -53,10 +53,4 @@ bool PlatformDetector::isEmbedded()
     return currentPlatform() == Platform::Embedded;
 }
 
-QString PlatformDetector::preferredUiBackend()
-{
-    // Desktop-class systems get the QWidget clock; mobile / embedded get
-    // the QML clock. This can be overridden by main() for hybrid builds.
-    return isDesktop() ? QStringLiteral("widgets")
-                       : QStringLiteral("qml");
-}
+

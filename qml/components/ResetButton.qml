@@ -31,11 +31,24 @@ Button {
         opacity: control.enabled ? 1.0 : 0.45
     }
 
-    contentItem: Text {
-        text: control.text
-        color: control.theme.textPrimary
-        font: control.font
-        horizontalAlignment: Text.AlignHCenter
-        verticalAlignment:   Text.AlignVCenter
+    contentItem: Row {
+        spacing: 8
+        anchors.centerIn: parent
+
+        IconImage {
+            source: "qrc:///icons/reset.svg"
+            color: control.theme.textPrimary
+            sourceSize.width: 22
+            sourceSize.height: 22
+            anchors.verticalCenter: parent.verticalCenter
+        }
+
+        Text {
+            text: control.text
+            color: control.theme.textPrimary
+            font: control.font
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment:   Text.AlignVCenter
+        }
     }
 }

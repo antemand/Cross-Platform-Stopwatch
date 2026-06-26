@@ -1,7 +1,6 @@
-find_package(Qt6 6.5 REQUIRED COMPONENTS Test)
-
 # ---------------------------------------------------------------------------
 # Stopwatch unit tests
+# Qt6 is already found in the parent CMakeLists.txt.
 # ---------------------------------------------------------------------------
 qt_add_executable(StopwatchTests
     StopwatchTests.cpp
@@ -13,6 +12,7 @@ qt_add_executable(StopwatchTests
 
 target_link_libraries(StopwatchTests PRIVATE
     Qt6::Core
+    Qt6::Qml
     Qt6::Test
 )
 

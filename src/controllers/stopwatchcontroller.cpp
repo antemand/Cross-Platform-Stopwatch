@@ -25,14 +25,19 @@ QString StopwatchController::timeString() const
         return QStringLiteral("00:00:00.000");
     }
     // Use QTime to format the milliseconds into HH:MM:SS.mmm cleanly.
+    // Note: QString::asprintf was removed in Qt 6.4, so we use chained arg()
+    // formatting instead.
     const qint64 ms = m_model->elapsedMilliseconds();
     const int hours   = static_cast<int>( ms / (1000LL * 60LL * 60LL));
     const int minutes = static_cast<int>((ms / (1000LL * 60LL)) % 60LL);
     const int seconds = static_cast<int>((ms /  1000LL)        % 60LL);
     const int millis  = static_cast<int>( ms                  % 1000LL);
 
-    return QString::asprintf("%02d:%02d:%02d.%03d",
-                             hours, minutes, seconds, millis);
+    return QStringLiteral("%1:%2:%3.%4")
+        .arg(hours,   2, 10, QLatin1Char('0'))
+        .arg(minutes, 2, 10, QLatin1Char('0'))
+        .arg(seconds, 2, 10, QLatin1Char('0'))
+        .arg(millis,  3, 10, QLatin1Char('0'));
 }
 
 bool StopwatchController::running() const

@@ -18,9 +18,6 @@
 class PlatformDetector
 {
     Q_GADGET
-    // QML value-type / gadget names must start with a lowercase letter.
-    QML_NAMED_ELEMENT(platformDetector)
-    QML_UNCREATABLE("PlatformDetector exposes static helpers only")
 
     Q_PROPERTY(QString name READ nameString CONSTANT)
     Q_PROPERTY(bool isDesktop READ isDesktop CONSTANT)
@@ -52,11 +49,6 @@ public:
 
     /// Returns true for embedded / automotive targets.
     static bool isEmbedded();
-
-    /// Returns the preferred UI implementation for the current platform.
-    /// "qml"     → QQuickPaintedItem analog clock
-    /// "widgets" → QWidget analog clock
-    static QString preferredUiBackend();
 };
 
 #endif // PLATFORMDETECTOR_H

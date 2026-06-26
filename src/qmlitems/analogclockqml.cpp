@@ -31,9 +31,10 @@ inline qreal hourHandAngleRadians(qint64 ms)
 AnalogClockQml::AnalogClockQml(QQuickItem *parent)
     : QQuickPaintedItem(parent)
 {
-    setFillColor(QColor(Qt::transparent));
+    setColor(QColor(Qt::transparent));
     setAntialiasing(true);
-    setRenderTarget(QQuickPaintedItem::FramebufferObject);
+    // Note: QQuickPaintedItem::FramebufferObject was removed in Qt 6.4.
+    // Image-based rendering (the default) is the only option in Qt 6.5+.
 }
 
 AnalogClockQml::~AnalogClockQml() = default;

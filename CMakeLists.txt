@@ -47,6 +47,10 @@ if(COMMAND qt_policy)
     qt_policy(SET QTP0004 OLD)
 endif()
 
+# Option to include the QWidget-based analog clock.
+# Disable on QML-only targets (mobile / embedded) to avoid dead code.
+option(BUILD_WIDGET_CLOCK "Build QWidget-based analog clock" ON)
+
 # ---------------------------------------------------------------------------
 # Sources / headers
 # ---------------------------------------------------------------------------
@@ -83,9 +87,13 @@ qt_add_executable(Stopwatch
     ${STOPWATCH_MODEL_SOURCES}
     ${STOPWATCH_CONTROLLER_SOURCES}
     ${STOPWATCH_PLATFORM_SOURCES}
-    ${STOPWATCH_WIDGET_SOURCES}
     ${STOPWATCH_QML_ITEM_SOURCES}
 )
+
+# Only include widget sources when BUILD_WIDGET_CLOCK is enabled.
+if(BUILD_WIDGET_CLOCK)
+    target_sources(Stopwatch PRIVATE ${STOPWATCH_WIDGET_SOURCES})
+endif()
 
 # ---------------------------------------------------------------------------
 # QML module
@@ -131,11 +139,15 @@ qt_add_qml_module(Stopwatch
 target_link_libraries(Stopwatch PRIVATE
     Qt6::Core
     Qt6::Gui
-    Qt6::Widgets
     Qt6::Quick
     Qt6::QuickControls2
     Qt6::Qml
 )
+
+# Qt6::Widgets is only needed when the widget clock is enabled.
+if(BUILD_WIDGET_CLOCK)
+    target_link_libraries(Stopwatch PRIVATE Qt6::Widgets)
+endif()
 
 # ---------------------------------------------------------------------------
 # Include directories
